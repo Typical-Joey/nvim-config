@@ -246,6 +246,23 @@ rtp:prepend(lazypath)
 --
 -- NOTE: Here is where you install your plugins.
 require('lazy').setup({
+
+  {
+    'numToStr/Comment.nvim',
+    opt = {},
+    config = function()
+      local commentsApi = require 'Comment.api'
+      -- In normal mode: toggle comment for the current line
+      vim.keymap.set('n', '<C-_>', function()
+        commentsApi.toggle.linewise.current()
+      end, { desc = 'Ctrl + / to comment block' })
+      -- In visual mode: toggle comment for selected block
+      vim.keymap.set('v', '<C-_>', function()
+        commentsApi.toggle.linewise(vim.fn.visualmode())
+      end, { desc = 'Ctrl + / to comment block' })
+    end,
+  },
+
   -- NOTE: Plugins can be added with a link (or for a github repo: 'owner/repo' link).
   'NMAC427/guess-indent.nvim', -- Detect tabstop and shiftwidth automatically
 
