@@ -255,11 +255,13 @@ require('lazy').setup({
       -- In normal mode: toggle comment for the current line
       vim.keymap.set('n', '<C-_>', function()
         commentsApi.toggle.linewise.current()
-      end, { desc = 'Ctrl + / to comment block' })
+      end, { desc = 'Ctrl + / to comment line' })
       -- In visual mode: toggle comment for selected block
-      vim.keymap.set('v', '<C-_>', function()
-        commentsApi.toggle.linewise(vim.fn.visualmode())
-      end, { desc = 'Ctrl + / to comment block' })
+      vim.keymap.set('x', '<C-_>', function()
+        local esc = vim.api.nvim_replace_termcodes('<ESC>', true, false, true)
+        vim.api.nvim_feedkeys(esc, 'nx', false)
+        require('Comment.api').toggle.linewise(vim.fn.visualmode())
+      end, { desc = 'Ctrl + / Toggle comment for block' })
     end,
   },
 
